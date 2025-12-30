@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Binance Futures Bot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Binance Futures Bot <span class="badge">Testnet</span></h1>
+            <div id="connection-status" class="status-indicator">Disconnected</div>
+        </header>
+
+        <main>
+            <!-- Authentication Section -->
+            <section id="auth-section" class="card">
+                <h2>API Configuration</h2>
+                <div class="input-group">
+                    <label for="api-key">API Key</label>
+                    <input type="text" id="api-key" placeholder="Enter API Key">
+                </div>
+                <div class="input-group">
+                    <label for="api-secret">API Secret</label>
+                    <input type="password" id="api-secret" placeholder="Enter API Secret">
+                </div>
+                <button id="connect-btn" class="btn primary">Connect</button>
+            </section>
+
+            <!-- Dashboard Section (Hidden by default) -->
+            <div id="dashboard" class="hidden">
+                <!-- Balance Card -->
+                <section class="card balance-card">
+                    <h2>Available Balance</h2>
+                    <div class="balance-display">
+                        <span id="balance-amount">0.00</span>
+                        <span class="currency">USDT</span>
+                    </div>
+                    <button id="refresh-balance-btn" class="btn secondary small">Refresh</button>
+                </section>
+
+                <!-- Order Form -->
+                <section class="card order-card">
+                    <h2>Place Order</h2>
+                    <div class="tabs">
+                        <button class="tab-btn active" data-tab="market">Market</button>
+                        <button class="tab-btn" data-tab="limit">Limit</button>
+                    </div>
+
+                    <form id="order-form">
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label for="symbol">Symbol</label>
+                                <input type="text" id="symbol" value="BTCUSDT">
+                            </div>
+                            <div class="input-group">
+                                <label for="side">Side</label>
+                                <select id="side">
+                                    <option value="BUY">Buy / Long</option>
+                                    <option value="SELL">Sell / Short</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="input-group">
+                                <label for="quantity">Quantity</label>
+                                <input type="number" id="quantity" step="0.001" placeholder="0.00">
+                            </div>
+                            <div class="input-group" id="price-group" style="display: none;">
+                                <label for="price">Price</label>
+                                <input type="number" id="price" step="0.1" placeholder="0.00">
+                            </div>
+                        </div>
+
+                        <button type="submit" id="place-order-btn" class="btn success">Place Order</button>
+                    </form>
+                </section>
+
+                <!-- Activity Log -->
+                <section class="card log-card">
+                    <h2>Activity Log</h2>
+                    <div id="activity-log" class="log-container">
+                        <p class="log-entry system">System initialized.</p>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
